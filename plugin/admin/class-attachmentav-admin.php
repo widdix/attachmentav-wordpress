@@ -64,7 +64,7 @@ class Attachmentav_Admin {
 	 */
 	public function add_plugin_page() {
 		add_options_page(
-			'attachmentAV Settings', 
+			__( 'attachmentAV Settings', 'attachmentav' ), 
 			'attachmentAV', 
 			'manage_options', 
 			'attachmentav', 
@@ -78,7 +78,7 @@ class Attachmentav_Admin {
 	public function create_admin_page() {
 		?>
 		<div class="wrap">
-			<h1>attachmentAV Settings</h1>
+			<h1><?php echo esc_html__( 'attachmentAV Settings', 'attachmentav' ); ?></h1>
 			<form method="post" action="options.php">
 			<?php
 				// This prints out all hidden setting fields
@@ -140,14 +140,14 @@ class Attachmentav_Admin {
 
 		add_settings_section(
 			'attachmentav_subscription', // ID
-			'Subscription', // Title
+			__( 'Subscription', 'attachmentav' ), // Title
 			array( $this, 'print_subscription_section' ), // Callback
 			'attachmentav' // Page
 		);
 
 		add_settings_field(
 			'attachmentav_api_key', // ID
-			'API Key', // Title 
+			__( 'API Key', 'attachmentav' ), // Title 
 			array( $this, 'print_api_key' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_subscription' // Section           
@@ -155,7 +155,7 @@ class Attachmentav_Admin {
 
 		add_settings_field(
 			'attachmentav_upsell', // ID
-			'API Integration Available', // Title 
+			__( 'API Integration Available', 'attachmentav' ), // Title 
 			array( $this, 'print_block_upsell' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_subscription' // Section           
@@ -163,14 +163,14 @@ class Attachmentav_Admin {
 
 		add_settings_section(
 			'attachmentav_general', // ID
-			'General', // Title
+			__( 'General', 'attachmentav' ), // Title
 			array( $this, 'print_general_section' ), // Callback
 			'attachmentav' // Page
 		); 
 
 		add_settings_field(
 			'attachmentav_block_unscannable', // ID
-			'Block unscannable files?', // Title 
+			__( 'Block unscannable files?', 'attachmentav' ), // Title 
 			array( $this, 'print_block_unscannable' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_general' // Section           
@@ -178,14 +178,15 @@ class Attachmentav_Admin {
 
 		add_settings_section(
 			'attachmentav_plugins', // ID
-			'Plugins', // Title
+			__( 'Plugins', 'attachmentav' ), // Title
 			array( $this, 'print_plugins_section' ), // Callback
 			'attachmentav' // Page
 		); 
 
 		add_settings_field(
 			'attachmentav_scan_wpforms', // ID
-			'Scan files uploaded with plugin "WPForms"?', // Title 
+			/* translators: %s: name of a plugin */
+			sprintf( __( 'Scan files uploaded with plugin "%s"?', 'attachmentav' ), 'WPForms' ), // Title 
 			array( $this, 'print_block_scan_wpforms' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_plugins' // Section           
@@ -193,7 +194,8 @@ class Attachmentav_Admin {
 
 		add_settings_field(
 			'attachmentav_scan_wpfileupload', // ID
-			'Scan files uploaded with plugin "WordPress File Upload"?', // Title 
+			/* translators: %s: name of a plugin */
+			sprintf( __( 'Scan files uploaded with plugin "%s"?', 'attachmentav' ), 'WordPress File Upload' ), // Title 
 			array( $this, 'print_block_scan_wpfileupload' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_plugins' // Section           
@@ -201,7 +203,8 @@ class Attachmentav_Admin {
 
 		add_settings_field(
 			'attachmentav_scan_wpcf7', // ID
-			'Scan files uploaded with plugin "Contact Form 7" or "Drag and Drop Multiple File Upload for Contact Form 7"?', // Title 
+			/* translators: 1: name of a plugin, 2: name of another plugin */
+			sprintf( __( 'Scan files uploaded with plugin "%1$s" or "%2$s"?', 'attachmentav' ), 'Contact Form 7', 'Drag and Drop Multiple File Upload for Contact Form 7' ), // Title 
 			array( $this, 'print_block_scan_wpcf7' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_plugins' // Section           
@@ -209,7 +212,8 @@ class Attachmentav_Admin {
 
 		add_settings_field(
 			'attachmentav_scan_gravityforms', // ID
-			'Scan files uploaded with plugin "Gravity Forms"?', // Title 
+			/* translators: %s: name of a plugin */
+			sprintf( __( 'Scan files uploaded with plugin "%s"?', 'attachmentav' ), 'Gravity Forms' ), // Title 
 			array( $this, 'print_block_scan_gravityforms' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_plugins' // Section           
@@ -217,7 +221,8 @@ class Attachmentav_Admin {
 
 		add_settings_field(
 			'attachmentav_scan_formidable', // ID
-			'Scan files uploaded with plugin "Formidable Forms"?', // Title
+			/* translators: %s: name of a plugin */
+			sprintf( __( 'Scan files uploaded with plugin "%s"?', 'attachmentav' ), 'Formidable Forms' ), // Title
 			array( $this, 'print_block_scan_formidable' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_plugins' // Section
@@ -225,7 +230,8 @@ class Attachmentav_Admin {
 
 		add_settings_field(
 			'attachmentav_scan_forminator', // ID
-			'Scan files uploaded with plugin "Forminator"?', // Title
+			/* translators: %s: name of a plugin */
+			sprintf( __( 'Scan files uploaded with plugin "%s"?', 'attachmentav' ), 'Forminator' ), // Title
 			array( $this, 'print_block_scan_forminator' ), // Callback
 			'attachmentav', // Page
 			'attachmentav_plugins' // Section
@@ -247,16 +253,18 @@ class Attachmentav_Admin {
 		));
 		if (is_wp_error($response)) {
 			$error_messages = implode(',', $response->get_error_messages());
-			add_settings_error('attachmentav_api_key', 'attachmentav_api_key', "Failure ({$error_messages}", 'error');
+			/* translators: %s: error message(s) returned by the request */
+			add_settings_error('attachmentav_api_key', 'attachmentav_api_key', sprintf(__('Failed to verify license key (%s).', 'attachmentav'), $error_messages), 'error');
 			return get_option( 'attachmentav_api_key' );
 		} else {
 			if ($response['response']['code'] == 204) {
 				return $api_key;
 			} else if ($response['response']['code'] == 401) {
-				add_settings_error('attachmentav_api_key', 'attachmentav_api_key', 'License key is invalid', 'error');
+				add_settings_error('attachmentav_api_key', 'attachmentav_api_key', __('License key is invalid.', 'attachmentav'), 'error');
 				return get_option( 'attachmentav_api_key' );
 			} else {
-				add_settings_error('attachmentav_api_key', 'attachmentav_api_key', "Unknown error ({$response['response']['code']}", 'error');
+				/* translators: %s: HTTP status code */
+				add_settings_error('attachmentav_api_key', 'attachmentav_api_key', sprintf(__('Failed to verify license key due to unknown error (%s).', 'attachmentav'), $response['response']['code']), 'error');
 				return get_option( 'attachmentav_api_key' );
 			}
 		}
@@ -264,22 +272,24 @@ class Attachmentav_Admin {
 
 	public function print_subscription_section()
 	{
-		print '<a target="_blank" href="https://attachmentav.com/subscribe/wordpress/">Subscribe to attachmentAV</a> and enter the API key below.';
+		/* translators: %s: URL of the subscription page */
+		echo wp_kses_post(sprintf(__('<a target="_blank" href="%s">Subscribe to attachmentAV</a> and enter the API key below.', 'attachmentav'), esc_url('https://attachmentav.com/subscribe/wordpress/')));
 	}
 
 	public function print_block_upsell()
 	{
-		print 'Take our antivirus protection beyond WordPress. Our API integrates with any workflow or application to secure your data wherever it lives. <a target="_blank" href="https://attachmentav.com/solution/virus-malware-scan-api/?utm_source=dashboard&utm_campaign=upsell">Learn more</a>!';
+		/* translators: %s: URL of the product page */
+		echo wp_kses_post(sprintf(__('Take our antivirus protection beyond WordPress. Our API integrates with any workflow or application to secure your data wherever it lives. <a target="_blank" href="%s">Learn more</a>!', 'attachmentav'), esc_url('https://attachmentav.com/solution/virus-malware-scan-api/?utm_source=dashboard&utm_campaign=upsell')));
 	}
 
 	public function print_general_section()
 	{
-		print 'Enter your settings below:';
+		echo esc_html__('Enter your settings below:', 'attachmentav');
 	}
 
 	public function print_plugins_section()
 	{
-		print 'attachmentAV scans files uploaded via the following plugins as well:';
+		echo esc_html__('attachmentAV scans files uploaded via the following plugins as well:', 'attachmentav');
 	}
 
 	public function print_api_key() {
@@ -295,71 +305,73 @@ class Attachmentav_Admin {
 		));
 		if (is_wp_error($response)) {
 			$error_messages = implode(',', $response->get_error_messages());
-			printf("Failed to get usage ({$error_messages}).");
+			/* translators: %s: error message(s) returned by the request */
+			echo esc_html(sprintf(__('Failed to get usage (%s).', 'attachmentav'), $error_messages));
 		} else {
 			if ($response['response']['code'] == 200) {
 				$body = json_decode($response['body'], true);
 				$usage = $body['quota']['limit']-$body['credits'];
 				$period = strtolower($body['quota']['period']);
-				printf("You used {$usage} of your {$body['quota']['limit']} scans this {$period}.");
+				if ($period == 'day') {
+					/* translators: 1: number of scans used, 2: maximum number of scans */
+					$message = __('You used %1$s of your %2$s scans today.', 'attachmentav');
+				} else if ($period == 'week') {
+					/* translators: 1: number of scans used, 2: maximum number of scans */
+					$message = __('You used %1$s of your %2$s scans this week.', 'attachmentav');
+				} else if ($period == 'month') {
+					/* translators: 1: number of scans used, 2: maximum number of scans */
+					$message = __('You used %1$s of your %2$s scans this month.', 'attachmentav');
+				} else {
+					/* translators: 1: number of scans used, 2: maximum number of scans */
+					$message = __('You used %1$s of your %2$s scans in the current period.', 'attachmentav');
+				}
+				echo esc_html(sprintf($message, $usage, $body['quota']['limit']));
 			} else if ($response['response']['code'] == 401) {
-				printf("Could not get usage as license key is missing or invalid. Add a valid license key.");
+				echo esc_html__('Could not get usage as license key is missing or invalid. Add a valid license key.', 'attachmentav');
 			} else {
-				printf("Failed to get usage due to unknown error ({$response['response']['code']}).");
+				/* translators: %s: HTTP status code */
+				echo esc_html(sprintf(__('Failed to get usage due to unknown error (%s).', 'attachmentav'), $response['response']['code']));
 			}
 		}
 	}
 
+	private function print_yes_no_select( $name, $yes ) {
+		printf(
+			'<select name="%1$s"><option value="true"%2$s>%3$s</option><option value="false"%4$s>%5$s</option></select>',
+			esc_attr($name),
+			selected($yes, true, false),
+			esc_html__('Yes', 'attachmentav'),
+			selected($yes, false, false),
+			esc_html__('No', 'attachmentav')
+		);
+	}
+
 	public function print_block_unscannable() {
-		if (get_option('attachmentav_block_unscannable') == 'true') {
-			print('<select name="attachmentav_block_unscannable"><option value="true" selected>Yes</option><option value="false">No</option></select>');
-		} else {
-			print('<select name="attachmentav_block_unscannable"><option value="true">Yes</option><option value="false" selected>No</option></select>');
-		}   
+		$this->print_yes_no_select('attachmentav_block_unscannable', get_option('attachmentav_block_unscannable') == 'true');
 	}
 
 	public function print_block_scan_wpforms() {
-		if (get_option('attachmentav_scan_wpforms') != 'false') {
-			print('<select name="attachmentav_scan_wpforms"><option value="true" selected>Yes</option><option value="false">No</option></select>');
-		} else {
-			print('<select name="attachmentav_scan_wpforms"><option value="true">Yes</option><option value="false" selected>No</option></select>');
-		}   
+		$this->print_yes_no_select('attachmentav_scan_wpforms', get_option('attachmentav_scan_wpforms') != 'false');
 	}
 
 	public function print_block_scan_wpfileupload() {
-		if (get_option('attachmentav_scan_wpfileupload') != 'false') {
-			print('<select name="attachmentav_scan_wpfileupload"><option value="true" selected>Yes</option><option value="false">No</option></select>');
-		} else {
-			print('<select name="attachmentav_scan_wpfileupload"><option value="true">Yes</option><option value="false" selected>No</option></select>');
-		}
+		$this->print_yes_no_select('attachmentav_scan_wpfileupload', get_option('attachmentav_scan_wpfileupload') != 'false');
 	}
 
 	public function print_block_scan_wpcf7() {
-		if (get_option('attachmentav_scan_wpcf7') != 'false') {
-			print('<select name="attachmentav_scan_wpcf7"><option value="true" selected>Yes</option><option value="false">No</option></select>');
-		} else {
-			print('<select name="attachmentav_scan_wpcf7"><option value="true">Yes</option><option value="false" selected>No</option></select>');
-		}
+		$this->print_yes_no_select('attachmentav_scan_wpcf7', get_option('attachmentav_scan_wpcf7') != 'false');
 	}
 
 	public function print_block_scan_gravityforms() {
-		if (get_option('attachmentav_scan_gravityforms') != 'false') {
-			print('<select name="attachmentav_scan_gravityforms"><option value="true" selected>Yes</option><option value="false">No</option></select>');
-		} else {
-			print('<select name="attachmentav_scan_gravityforms"><option value="true">Yes</option><option value="false" selected>No</option></select>');
-		}
+		$this->print_yes_no_select('attachmentav_scan_gravityforms', get_option('attachmentav_scan_gravityforms') != 'false');
 	}
 
 	public function print_block_scan_formidable() {
-		print('Always active');
+		echo esc_html__('Always active', 'attachmentav');
 	}
 
 	public function print_block_scan_forminator() {
-		if (get_option('attachmentav_scan_forminator') != 'false') {
-			print('<select name="attachmentav_scan_forminator"><option value="true" selected>Yes</option><option value="false">No</option></select>');
-		} else {
-			print('<select name="attachmentav_scan_forminator"><option value="true">Yes</option><option value="false" selected>No</option></select>');
-		}
+		$this->print_yes_no_select('attachmentav_scan_forminator', get_option('attachmentav_scan_forminator') != 'false');
 	}
 
 	/** 
