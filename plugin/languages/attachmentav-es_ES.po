@@ -1,0 +1,322 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+"Language-Team: Spanish <hello@attachmentav.com>\n"
+"Last-Translator: widdix GmbH <hello@attachmentav.com>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-07T21:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-07T20:33:31+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: attachmentAV 1.11.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/attachmentav\n"
+"X-Domain: attachmentav\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: attachmentav.php:16
+msgid "attachmentAV"
+msgstr "attachmentAV"
+
+#. Plugin URI of the plugin
+#: attachmentav.php:17
+msgid "https://attachmentav.com/solution/malware-protection-for-wordpress/"
+msgstr "https://attachmentav.com/solution/malware-protection-for-wordpress/"
+
+#. Description of the plugin
+#: attachmentav.php:18
+msgid "Protect your blog from malware. Scan attachments for viruses, worms, and trojans by sending them to the attachmentAV API powered by Sophos. To get started, please go to your <a href=\"/wp-admin/admin.php?page=attachmentav\">attachmentAV Settings page</a> to set up your API key."
+msgstr "Protege tu blog del malware. Analiza los adjuntos en busca de virus, gusanos y troyanos enviándolos a la API de attachmentAV, con tecnología de Sophos. Para empezar, ve a la <a href=\"/wp-admin/admin.php?page=attachmentav\">página de ajustes de attachmentAV</a> para configurar tu clave de API."
+
+#. Author of the plugin
+#: attachmentav.php:20
+msgid "widdix GmbH"
+msgstr "widdix GmbH"
+
+#: admin/class-attachmentav-admin.php:67
+#: admin/class-attachmentav-admin.php:81
+msgid "attachmentAV Settings"
+msgstr "Ajustes de attachmentAV"
+
+#: admin/class-attachmentav-admin.php:143
+msgid "Subscription"
+msgstr "Suscripción"
+
+#: admin/class-attachmentav-admin.php:150
+msgid "API Key"
+msgstr "Clave de API"
+
+#: admin/class-attachmentav-admin.php:158
+msgid "API Integration Available"
+msgstr "Integración mediante API disponible"
+
+#: admin/class-attachmentav-admin.php:166
+msgid "General"
+msgstr "General"
+
+#: admin/class-attachmentav-admin.php:173
+msgid "Block unscannable files?"
+msgstr "¿Bloquear los archivos no analizables?"
+
+#: admin/class-attachmentav-admin.php:181
+msgid "Plugins"
+msgstr "Plugins"
+
+#. translators: %s: name of a plugin
+#: admin/class-attachmentav-admin.php:189
+#: admin/class-attachmentav-admin.php:198
+#: admin/class-attachmentav-admin.php:216
+#: admin/class-attachmentav-admin.php:225
+#: admin/class-attachmentav-admin.php:234
+#, php-format
+msgid "Scan files uploaded with plugin \"%s\"?"
+msgstr "¿Analizar los archivos subidos con el plugin «%s»?"
+
+#. translators: 1: name of a plugin, 2: name of another plugin
+#: admin/class-attachmentav-admin.php:207
+#, php-format
+msgid "Scan files uploaded with plugin \"%1$s\" or \"%2$s\"?"
+msgstr "¿Analizar los archivos subidos con el plugin «%1$s» o «%2$s»?"
+
+#. translators: %s: error message(s) returned by the request
+#: admin/class-attachmentav-admin.php:257
+#, php-format
+msgid "Failed to verify license key (%s)."
+msgstr "No se ha podido verificar la clave de licencia (%s)."
+
+#: admin/class-attachmentav-admin.php:263
+msgid "License key is invalid."
+msgstr "La clave de licencia no es válida."
+
+#. translators: %s: HTTP status code
+#: admin/class-attachmentav-admin.php:267
+#, php-format
+msgid "Failed to verify license key due to unknown error (%s)."
+msgstr "No se ha podido verificar la clave de licencia debido a un error desconocido (%s)."
+
+#. translators: %s: URL of the subscription page
+#: admin/class-attachmentav-admin.php:276
+#, php-format
+msgid "<a target=\"_blank\" href=\"%s\">Subscribe to attachmentAV</a> and enter the API key below."
+msgstr "<a target=\"_blank\" href=\"%s\">Suscríbete a attachmentAV</a> e introduce la clave de API a continuación."
+
+#. translators: %s: URL of the product page
+#: admin/class-attachmentav-admin.php:282
+#, php-format
+msgid "Take our antivirus protection beyond WordPress. Our API integrates with any workflow or application to secure your data wherever it lives. <a target=\"_blank\" href=\"%s\">Learn more</a>!"
+msgstr "Lleva nuestra protección antivirus más allá de WordPress. Nuestra API se integra en cualquier flujo de trabajo o aplicación para proteger tus datos allí donde estén. <a target=\"_blank\" href=\"%s\">Más información</a>."
+
+#: admin/class-attachmentav-admin.php:287
+msgid "Enter your settings below:"
+msgstr "Introduce tus ajustes a continuación:"
+
+#: admin/class-attachmentav-admin.php:292
+msgid "attachmentAV scans files uploaded via the following plugins as well:"
+msgstr "attachmentAV también analiza los archivos subidos mediante los siguientes plugins:"
+
+#. translators: %s: error message(s) returned by the request
+#: admin/class-attachmentav-admin.php:309
+#, php-format
+msgid "Failed to get usage (%s)."
+msgstr "No se ha podido obtener el uso (%s)."
+
+#. translators: 1: number of scans used, 2: maximum number of scans
+#: admin/class-attachmentav-admin.php:317
+#, php-format
+msgid "You used %1$s of your %2$s scans today."
+msgstr "Has usado %1$s de tus %2$s análisis hoy."
+
+#. translators: 1: number of scans used, 2: maximum number of scans
+#: admin/class-attachmentav-admin.php:320
+#, php-format
+msgid "You used %1$s of your %2$s scans this week."
+msgstr "Has usado %1$s de tus %2$s análisis esta semana."
+
+#. translators: 1: number of scans used, 2: maximum number of scans
+#: admin/class-attachmentav-admin.php:323
+#, php-format
+msgid "You used %1$s of your %2$s scans this month."
+msgstr "Has usado %1$s de tus %2$s análisis este mes."
+
+#. translators: 1: number of scans used, 2: maximum number of scans
+#: admin/class-attachmentav-admin.php:326
+#, php-format
+msgid "You used %1$s of your %2$s scans in the current period."
+msgstr "Has usado %1$s de tus %2$s análisis en el periodo actual."
+
+#: admin/class-attachmentav-admin.php:330
+msgid "Could not get usage as license key is missing or invalid. Add a valid license key."
+msgstr "No se ha podido obtener el uso porque falta la clave de licencia o no es válida. Añade una clave de licencia válida."
+
+#. translators: %s: HTTP status code
+#: admin/class-attachmentav-admin.php:333
+#, php-format
+msgid "Failed to get usage due to unknown error (%s)."
+msgstr "No se ha podido obtener el uso debido a un error desconocido (%s)."
+
+#: admin/class-attachmentav-admin.php:343
+msgid "Yes"
+msgstr "Sí"
+
+#: admin/class-attachmentav-admin.php:345
+msgid "No"
+msgstr "No"
+
+#: admin/class-attachmentav-admin.php:370
+msgid "Always active"
+msgstr "Siempre activo"
+
+#. translators: %s: error message(s) returned by the scan request
+#: includes/class-attachmentav-loader.php:145
+#, php-format
+msgid "attachmentAV: Failed to scan uploaded file for malware (%s)."
+msgstr "attachmentAV: No se ha podido analizar el archivo subido en busca de malware (%s)."
+
+#: includes/class-attachmentav-loader.php:150
+msgid "attachmentAV: Could not scan file (e.g., encrypted files). Upload blocked."
+msgstr "attachmentAV: No se ha podido analizar el archivo (p. ej., archivos cifrados). Subida bloqueada."
+
+#. translators: %s: name of the malware finding
+#: includes/class-attachmentav-loader.php:153
+#, php-format
+msgid "attachmentAV: Uploaded file is infected (%s). Upload blocked."
+msgstr "attachmentAV: El archivo subido está infectado (%s). Subida bloqueada."
+
+#: includes/class-attachmentav-loader.php:156
+msgid "attachmentAV: Could not scan uploaded file for malware as license key is missing or invalid."
+msgstr "attachmentAV: No se ha podido analizar el archivo subido en busca de malware porque falta la clave de licencia o no es válida."
+
+#: includes/class-attachmentav-loader.php:158
+#: includes/class-attachmentav-loader.php:523
+#: includes/class-attachmentav-loader.php:609
+msgid "attachmentAV: You've reached the maximum number of malware scans."
+msgstr "attachmentAV: Has alcanzado el número máximo de análisis de malware."
+
+#: includes/class-attachmentav-loader.php:160
+msgid "attachmentAV: Failed to scan uploaded file for malware due to unknown error."
+msgstr "attachmentAV: No se ha podido analizar el archivo subido en busca de malware debido a un error desconocido."
+
+#: includes/class-attachmentav-loader.php:165
+msgid "attachmentAV: Could not scan file as it exceeds the maximum of 10 MB. Upload blocked. Go to settings and allow uploading unscannable files."
+msgstr "attachmentAV: No se ha podido analizar el archivo porque supera el máximo de 10 MB. Subida bloqueada. Ve a los ajustes y permite la subida de archivos no analizables."
+
+#: includes/class-attachmentav-loader.php:174
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/class-attachmentav-loader.php:182
+msgid "attachmentAV Scan Result:"
+msgstr "Resultado del análisis de attachmentAV:"
+
+#. translators: 1: file name, 2: name of the malware finding
+#: includes/class-attachmentav-loader.php:277
+#, php-format
+msgid "The file %1$s is infected and therefore blocked (%2$s)"
+msgstr "El archivo %1$s está infectado y, por lo tanto, se ha bloqueado (%2$s)"
+
+#. translators: %s: file name
+#: includes/class-attachmentav-loader.php:280
+#, php-format
+msgid "The file %s is infected and therefore blocked"
+msgstr "El archivo %s está infectado y, por lo tanto, se ha bloqueado"
+
+#. translators: 1: file name, 2: name of the scan finding
+#: includes/class-attachmentav-loader.php:285
+#, php-format
+msgid "The file %1$s is not scannable and therefore blocked (%2$s)"
+msgstr "El archivo %1$s no se puede analizar y, por lo tanto, se ha bloqueado (%2$s)"
+
+#. translators: %s: file name
+#: includes/class-attachmentav-loader.php:288
+#, php-format
+msgid "The file %s is not scannable and therefore blocked"
+msgstr "El archivo %s no se puede analizar y, por lo tanto, se ha bloqueado"
+
+#. translators: %s: error message(s) returned by the scan request
+#: includes/class-attachmentav-loader.php:363
+#: includes/class-attachmentav-loader.php:417
+#: includes/class-attachmentav-loader.php:462
+#, php-format
+msgid "Failed to scan uploaded file for malware (%s)."
+msgstr "No se ha podido analizar el archivo subido en busca de malware (%s)."
+
+#: includes/class-attachmentav-loader.php:368
+#: includes/class-attachmentav-loader.php:422
+#: includes/class-attachmentav-loader.php:467
+msgid "Could not scan file (e.g., encrypted files). Upload blocked."
+msgstr "No se ha podido analizar el archivo (p. ej., archivos cifrados). Subida bloqueada."
+
+#. translators: %s: name of the malware finding
+#: includes/class-attachmentav-loader.php:371
+#: includes/class-attachmentav-loader.php:425
+#: includes/class-attachmentav-loader.php:470
+#, php-format
+msgid "Uploaded file is infected (%s). Upload blocked."
+msgstr "El archivo subido está infectado (%s). Subida bloqueada."
+
+#: includes/class-attachmentav-loader.php:374
+#: includes/class-attachmentav-loader.php:428
+#: includes/class-attachmentav-loader.php:473
+msgid "Could not scan uploaded file for malware as license key is missing or invalid."
+msgstr "No se ha podido analizar el archivo subido en busca de malware porque falta la clave de licencia o no es válida."
+
+#: includes/class-attachmentav-loader.php:376
+#: includes/class-attachmentav-loader.php:430
+#: includes/class-attachmentav-loader.php:475
+msgid "You've reached the maximum number of malware scans."
+msgstr "Has alcanzado el número máximo de análisis de malware."
+
+#: includes/class-attachmentav-loader.php:378
+#: includes/class-attachmentav-loader.php:432
+#: includes/class-attachmentav-loader.php:477
+msgid "Failed to scan uploaded file for malware due to unknown error."
+msgstr "No se ha podido analizar el archivo subido en busca de malware debido a un error desconocido."
+
+#: includes/class-attachmentav-loader.php:383
+#: includes/class-attachmentav-loader.php:437
+#: includes/class-attachmentav-loader.php:482
+msgid "Could not scan file as it exceeds the maximum of 10 MB. Upload blocked."
+msgstr "No se ha podido analizar el archivo porque supera el máximo de 10 MB. Subida bloqueada."
+
+#. translators: 1: file name, 2: error message(s) returned by the scan request
+#: includes/class-attachmentav-loader.php:507
+#: includes/class-attachmentav-loader.php:593
+#, php-format
+msgid "attachmentAV: Failed to scan %1$s for malware (%2$s)."
+msgstr "attachmentAV: No se ha podido analizar %1$s en busca de malware (%2$s)."
+
+#. translators: %s: file name
+#: includes/class-attachmentav-loader.php:513
+#: includes/class-attachmentav-loader.php:599
+#, php-format
+msgid "attachmentAV: Could not scan %s (e.g., encrypted files). Upload blocked."
+msgstr "attachmentAV: No se ha podido analizar %s (p. ej., archivos cifrados). Subida bloqueada."
+
+#. translators: 1: file name, 2: name of the malware finding
+#: includes/class-attachmentav-loader.php:516
+#: includes/class-attachmentav-loader.php:602
+#, php-format
+msgid "attachmentAV: %1$s is infected (%2$s). Upload blocked."
+msgstr "attachmentAV: %1$s está infectado (%2$s). Subida bloqueada."
+
+#. translators: %s: file name
+#: includes/class-attachmentav-loader.php:521
+#: includes/class-attachmentav-loader.php:607
+#, php-format
+msgid "attachmentAV: Could not scan %s for malware as license key is missing or invalid."
+msgstr "attachmentAV: No se ha podido analizar %s en busca de malware porque falta la clave de licencia o no es válida."
+
+#. translators: %s: file name
+#: includes/class-attachmentav-loader.php:526
+#: includes/class-attachmentav-loader.php:612
+#, php-format
+msgid "attachmentAV: Failed to scan %s for malware due to unknown error."
+msgstr "attachmentAV: No se ha podido analizar %s en busca de malware debido a un error desconocido."
+
+#. translators: %s: file name
+#: includes/class-attachmentav-loader.php:531
+#: includes/class-attachmentav-loader.php:617
+#, php-format
+msgid "attachmentAV: Could not scan %s as it exceeds the maximum of 10 MB. Upload blocked."
+msgstr "attachmentAV: No se ha podido analizar %s porque el archivo supera el máximo de 10 MB. Subida bloqueada."
