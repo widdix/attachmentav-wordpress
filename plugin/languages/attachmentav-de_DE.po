@@ -9,7 +9,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-07T21:00:00+00:00\n"
 "POT-Creation-Date: 2026-12-07T20:33:31+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: attachmentAV 1.11.0\n"
+"Project-Id-Version: attachmentAV 1.12.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/attachmentav\n"
 "X-Domain: attachmentav\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -198,8 +198,8 @@ msgid "attachmentAV: Failed to scan uploaded file for malware due to unknown err
 msgstr "attachmentAV: Die hochgeladene Datei konnte aufgrund eines unbekannten Fehlers nicht auf Malware geprüft werden."
 
 #: includes/class-attachmentav-loader.php:165
-msgid "attachmentAV: Could not scan file as it exceeds the maximum of 10 MB. Upload blocked. Go to settings and allow uploading unscannable files."
-msgstr "attachmentAV: Die Datei konnte nicht geprüft werden, da sie das Maximum von 10 MB überschreitet. Upload blockiert. In den Einstellungen kann das Hochladen nicht prüfbarer Dateien erlaubt werden."
+msgid "attachmentAV: Could not scan file as it exceeds the maximum of 25 MB. Upload blocked. Go to settings and allow uploading unscannable files."
+msgstr "attachmentAV: Die Datei konnte nicht geprüft werden, da sie das Maximum von 25 MB überschreitet. Upload blockiert. In den Einstellungen kann das Hochladen nicht prüfbarer Dateien erlaubt werden."
 
 #: includes/class-attachmentav-loader.php:174
 msgid "Settings"
@@ -276,8 +276,8 @@ msgstr "Die hochgeladene Datei konnte aufgrund eines unbekannten Fehlers nicht a
 #: includes/class-attachmentav-loader.php:383
 #: includes/class-attachmentav-loader.php:437
 #: includes/class-attachmentav-loader.php:482
-msgid "Could not scan file as it exceeds the maximum of 10 MB. Upload blocked."
-msgstr "Die Datei konnte nicht geprüft werden, da sie das Maximum von 10 MB überschreitet. Upload blockiert."
+msgid "Could not scan file as it exceeds the maximum of 25 MB. Upload blocked."
+msgstr "Die Datei konnte nicht geprüft werden, da sie das Maximum von 25 MB überschreitet. Upload blockiert."
 
 #. translators: 1: file name, 2: error message(s) returned by the scan request
 #: includes/class-attachmentav-loader.php:507
@@ -318,5 +318,5 @@ msgstr "attachmentAV: %s konnte aufgrund eines unbekannten Fehlers nicht auf Mal
 #: includes/class-attachmentav-loader.php:531
 #: includes/class-attachmentav-loader.php:617
 #, php-format
-msgid "attachmentAV: Could not scan %s as it exceeds the maximum of 10 MB. Upload blocked."
-msgstr "attachmentAV: %s konnte nicht geprüft werden, da die Datei das Maximum von 10 MB überschreitet. Upload blockiert."
+msgid "attachmentAV: Could not scan %s as it exceeds the maximum of 25 MB. Upload blocked."
+msgstr "attachmentAV: %s konnte nicht geprüft werden, da die Datei das Maximum von 25 MB überschreitet. Upload blockiert."

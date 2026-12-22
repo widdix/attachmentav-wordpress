@@ -126,12 +126,12 @@ class Attachmentav_Loader {
 
 		
 		function attachmentav_upload_prefilter( $file ) {
-			if ($file['size'] <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+			if ($file['size'] <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 				WP_Filesystem();
 				global $wp_filesystem;
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post( $endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => $wp_filesystem->get_contents($file['tmp_name']),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -162,7 +162,7 @@ class Attachmentav_Loader {
 				}
 			} else {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
-					$file['error'] = __('attachmentAV: Could not scan file as it exceeds the maximum of 10 MB. Upload blocked. Go to settings and allow uploading unscannable files.', 'attachmentav');
+					$file['error'] = __('attachmentAV: Could not scan file as it exceeds the maximum of 25 MB. Upload blocked. Go to settings and allow uploading unscannable files.', 'attachmentav');
 				}
 			}
 			return $file;
@@ -195,10 +195,10 @@ class Attachmentav_Loader {
 		}
 		function scan_attachment($post_id) {
 			$file = get_attached_file($post_id);
-			if (filesize($file) <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+			if (filesize($file) <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post( $endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => file_get_contents($file),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -237,10 +237,10 @@ class Attachmentav_Loader {
 		add_action('add_attachment', 'scan_attachment');
 
 		function wpforms_scan_file($file) {
-			if (filesize($file) <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+			if (filesize($file) <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post($endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => file_get_contents($file),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -346,10 +346,10 @@ class Attachmentav_Loader {
 		function wfu_after_file_loaded($changable_data, $additional_data) {
 			WP_Filesystem();
 			global $wp_filesystem;
-			if ($wp_filesystem->size($additional_data['file_path']) <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+			if ($wp_filesystem->size($additional_data['file_path']) <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post( $endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => $wp_filesystem->get_contents($additional_data['file_path']),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -380,7 +380,7 @@ class Attachmentav_Loader {
 				}
 			} else {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
-					$changable_data = wfu_after_file_loaded_error($wp_filesystem, $changable_data, $additional_data['file_path'], __('Could not scan file as it exceeds the maximum of 10 MB. Upload blocked.', 'attachmentav'));
+					$changable_data = wfu_after_file_loaded_error($wp_filesystem, $changable_data, $additional_data['file_path'], __('Could not scan file as it exceeds the maximum of 25 MB. Upload blocked.', 'attachmentav'));
 				}
 			}
 			return $changable_data;
@@ -400,10 +400,10 @@ class Attachmentav_Loader {
 				return $result;
 			}
 			foreach ((array) $uploaded_files as $file) {
-				if (filesize($file) <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+				if (filesize($file) <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 					$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 					$response = wp_remote_post( $endpoint, array(
-						'timeout' => 30,
+						'timeout' => 60,
 						'body'    => file_get_contents($file),
 						'headers' => array(
 							'x-api-key' => get_option('attachmentav_api_key'),
@@ -434,7 +434,7 @@ class Attachmentav_Loader {
 					}
 				} else {
 					if (get_option('attachmentav_block_unscannable') == 'true') {
-						$result = wpcf7_validate_file_error($result, $tag, $file, __('Could not scan file as it exceeds the maximum of 10 MB. Upload blocked.', 'attachmentav'));
+						$result = wpcf7_validate_file_error($result, $tag, $file, __('Could not scan file as it exceeds the maximum of 25 MB. Upload blocked.', 'attachmentav'));
 					}
 				}
 			}
@@ -445,10 +445,10 @@ class Attachmentav_Loader {
 			wp_send_json_error($error_message); // calls PHP's die to stop execution of request
 		}
 		function wpcf7_upload_file_name_custom($file, $filename) {
-			if (filesize($file) <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+			if (filesize($file) <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post($endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => file_get_contents($file),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -479,7 +479,7 @@ class Attachmentav_Loader {
 				}
 			} else {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
-					wpcf7_upload_file_name_custom_error($file, __('Could not scan file as it exceeds the maximum of 10 MB. Upload blocked.', 'attachmentav'));
+					wpcf7_upload_file_name_custom_error($file, __('Could not scan file as it exceeds the maximum of 25 MB. Upload blocked.', 'attachmentav'));
 				}
 			}
 		}
@@ -490,10 +490,10 @@ class Attachmentav_Loader {
 		}
 
 		function gform_scan_file($file_path, $filename) {
-			if (filesize($file_path) <= 10000000) {
+			if (filesize($file_path) <= 25000000) {
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post($endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => file_get_contents($file_path),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -528,7 +528,7 @@ class Attachmentav_Loader {
 			} else {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
 					/* translators: %s: file name */
-					return sprintf(__('attachmentAV: Could not scan %s as it exceeds the maximum of 10 MB. Upload blocked.', 'attachmentav'), $filename);
+					return sprintf(__('attachmentAV: Could not scan %s as it exceeds the maximum of 25 MB. Upload blocked.', 'attachmentav'), $filename);
 				}
 				return null;
 			}
@@ -576,10 +576,10 @@ class Attachmentav_Loader {
 		}
 
 		function attachmentav_forminator_scan_file($file_path, $filename) {
-			if (filesize($file_path) <= 10000000) { // Maximum file size for realtime scanning is 10 MB
+			if (filesize($file_path) <= 25000000) { // Maximum file size for realtime scanning is 25 MB
 				$endpoint = 'https://eu.developer.attachmentav.com/v1/scan/sync/binary';
 				$response = wp_remote_post($endpoint, array(
-					'timeout' => 30,
+					'timeout' => 60,
 					'body'    => file_get_contents($file_path),
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
@@ -614,7 +614,7 @@ class Attachmentav_Loader {
 			} else {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
 					/* translators: %s: file name */
-					return sprintf(__('attachmentAV: Could not scan %s as it exceeds the maximum of 10 MB. Upload blocked.', 'attachmentav'), $filename);
+					return sprintf(__('attachmentAV: Could not scan %s as it exceeds the maximum of 25 MB. Upload blocked.', 'attachmentav'), $filename);
 				}
 				return null;
 			}
