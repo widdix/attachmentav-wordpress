@@ -3,7 +3,7 @@ Contributors: andreaswittig,michaelwittig
 Tags: virus scan, malware protection, wpforms, contact form 7, gravity forms
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,7 @@ attachmentAV scans all file types.
 
 = What's the maximum supported file size? =
 
-The maximum file size is 10 MB.
+The maximum file size is 25 MB.
 
 = Which upload methods are covered? =
 
@@ -75,6 +75,10 @@ attachmentAV scans all files uploaded via:
 2. Configure the attachmentAV plugin to your needs.
 
 == Changelog ==
+
+= 1.12.0 =
+* Scan files up to 25 MB (previously 10 MB)
+
 
 = 1.11.0 =
 * Spanish translation
