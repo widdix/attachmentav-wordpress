@@ -1,0 +1,75 @@
+---
+name: acceptance-test
+on:
+  pull_request:
+  push:
+    branches:
+    - main
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  id-token: write
+defaults:
+  run:
+    shell: bash
+    working-directory: acceptance-test
+jobs:
+  test:
+    name: ${{ matrix.target }}
+    # Pull requests from forks do not get the secrets. Do not switch to
+    # pull_request_target, it would run code from forks with the secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ['hyperenv', 'medium-eu-west-1']
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4 # the attachmentAV API throttles requests
+      matrix:
+        target:
+        - media-library
+        - media-library-multisite
+        - contact-form-7
+        - cf7-drag-and-drop
+        - wpforms
+        - gravityforms
+        - formidable
+        - forminator
+        - iptanus
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 26
+    - run: npm ci
+    - run: npx tsc
+    - run: npx playwright install --with-deps chromium
+    # Paid plugins must never end up in a cache or an artifact: this repository is
+    # public, and pull requests from forks can read the cache.
+    - name: Configure AWS credentials
+      if: matrix.target == 'wpforms'
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        role-to-assume: ${{ vars.ACCEPTANCE_TEST_AWS_ROLE_ARN }}
+        aws-region: eu-west-1
+    - name: Download WPForms Pro
+      if: matrix.target == 'wpforms'
+      env:
+        BUCKET: ${{ vars.ACCEPTANCE_TEST_WPFORMS_BUCKET }}
+      run: aws s3 cp --only-show-errors "s3://$BUCKET/wpforms.zip" "$RUNNER_TEMP/wpforms.zip"
+    - name: Run tests
+      env:
+        TARGET: ${{ matrix.target }}
+        WPFORMS_ZIP: ${{ runner.temp }}/wpforms.zip
+        ACCEPTANCE_TEST_ATTACHMENTAV_API_KEY: ${{ secrets.ACCEPTANCE_TEST_ATTACHMENTAV_API_KEY }}
+        ACCEPTANCE_TEST_GRAVITYFORMS_LICENSE_KEY: ${{ matrix.target == 'gravityforms' && secrets.ACCEPTANCE_TEST_GRAVITYFORMS_LICENSE_KEY || '' }}
+        ACCEPTANCE_TEST_FORMIDABLE_LICENSE_KEY: ${{ matrix.target == 'formidable' && secrets.ACCEPTANCE_TEST_FORMIDABLE_LICENSE_KEY || '' }}
+        ACCEPTANCE_TEST_WPFORMS_LICENSE_KEY: ${{ matrix.target == 'wpforms' && secrets.ACCEPTANCE_TEST_WPFORMS_LICENSE_KEY || '' }}
+      run: ./run.sh "$TARGET"
+    - name: Upload traces and logs
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ matrix.target }}
+        path: acceptance-test/test-results/
+        retention-days: 7

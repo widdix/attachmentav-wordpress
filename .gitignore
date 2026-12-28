@@ -1,2 +1,6 @@
 .DS_Store
 debug.log
+acceptance-test/.env
+acceptance-test/.tmp/
+acceptance-test/node_modules/
+acceptance-test/test-results/

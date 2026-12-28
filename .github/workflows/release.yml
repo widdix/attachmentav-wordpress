@@ -11,7 +11,11 @@ defaults:
   run:
     shell: bash
 jobs:
+  acceptance-test:
+    uses: ./.github/workflows/acceptance-test.yml
+    secrets: inherit
   release:
+    needs: acceptance-test
     runs-on: ['hyperenv', 'medium-eu-west-1']
     steps:
     - uses: actions/checkout@v6
