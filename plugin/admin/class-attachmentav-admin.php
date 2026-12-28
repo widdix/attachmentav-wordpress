@@ -249,6 +249,7 @@ class Attachmentav_Admin {
 			'headers' => array(
 				'x-api-key' => $api_key,
 				'x-wordpress-site-url' => get_site_url(),
+				'x-app' => 'attachmentav-wordpress',
 			),
 		));
 		if (is_wp_error($response)) {
@@ -301,6 +302,7 @@ class Attachmentav_Admin {
 			'headers' => array(
 				'x-api-key' => get_option('attachmentav_api_key'),
 				'x-wordpress-site-url' => get_site_url(),
+				'x-app' => 'attachmentav-wordpress',
 			),
 		));
 		if (is_wp_error($response)) {
