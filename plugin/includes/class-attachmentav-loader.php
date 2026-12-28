@@ -267,6 +267,7 @@ class Attachmentav_Loader {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
 					return array('status' => 'error:too_big');
 				}
+				return array('status' => 'no'); // not scannable, but allowed by the settings
 			}
 		}
 		function wpforms_status2error($file, $filename, $ret) {
