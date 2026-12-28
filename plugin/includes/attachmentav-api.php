@@ -58,6 +58,7 @@ function attachmentav_scan_file( $file_path ) {
 		'headers' => array(
 			'x-api-key'            => get_option( 'attachmentav_api_key' ),
 			'x-wordpress-site-url' => get_site_url(),
+			'x-app'                => 'attachmentav-wordpress',
 			'Content-Type'         => 'application/octet-stream',
 		),
 	) );
