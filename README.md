@@ -30,6 +30,38 @@ The WordPress plugin scans file uploads via forms for viruses, trojans, and othe
 1. Open the attachmentAV plugin settings tab.
 1. Create a subscription for the attachmentAV API and enter the API key.
 
+## Scan files from your own plugin
+
+Other plugins and themes can scan a local file with `attachmentav_scan_file()`. Call it on or after the `plugins_loaded` action.
+
+```php
+if ( function_exists( 'attachmentav_scan_file' ) ) {
+    $result = attachmentav_scan_file( $path );
+    if ( is_wp_error( $result ) ) {
+        // Not scanned: see $result->get_error_code()
+    } elseif ( $result['status'] === 'infected' ) {
+        // Malware found: see $result['finding']
+    } elseif ( $result['status'] === 'no' ) {
+        // Not scannable, e.g., encrypted
+    } elseif ( $result['status'] === 'clean' ) {
+        // Clean
+    } else {
+        // Unexpected status returned: do not treat the file as clean
+    }
+}
+```
+
+The function returns an array with `status` (`clean`, `infected`, or `no` if the file is not scannable, e.g., encrypted) and `finding` (name of the finding or `null`). If the file was not scanned, it returns a `WP_Error` with one of these codes:
+
+* `attachmentav_file_not_readable`: the file does not exist or is not readable
+* `attachmentav_file_too_big`: the file exceeds 25 MB
+* `attachmentav_request_failed`: the API could not be reached
+* `attachmentav_unauthorized`: the license key is missing or invalid
+* `attachmentav_quota_exceeded`: the maximum number of scans is reached
+* `attachmentav_api_error`: unexpected response from the API
+
+The function only reports the result. It does not delete or block the file, and it does not apply the plugin's setting for unscannable files. Each call counts as a scan and can take up to 60 seconds. Files uploaded via `wp_handle_upload()` or added to the media library are already scanned automatically.
+
 ## Help and Feedback
 
 Please contact [hello@attachmentav.com](mailto:hello@attachmentav.com) in case you need help or want to leave feedback. Alternatively, open an issue or send a PR.

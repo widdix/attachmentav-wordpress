@@ -69,6 +69,36 @@ attachmentAV scans all files uploaded via:
 * The plugin [Iptanus File Upload](https://wordpress.org/plugins/wp-file-upload/)
 * The core [Media Library](https://wordpress.com/support/media/)
 
+= Can my own plugin use attachmentAV to scan files? =
+
+Other plugins and themes can scan a local file with `attachmentav_scan_file()`. Call it on or after the `plugins_loaded` action.
+
+    if ( function_exists( 'attachmentav_scan_file' ) ) {
+        $result = attachmentav_scan_file( $path );
+        if ( is_wp_error( $result ) ) {
+            // Not scanned: see $result->get_error_code()
+        } elseif ( $result['status'] === 'infected' ) {
+            // Malware found: see $result['finding']
+        } elseif ( $result['status'] === 'no' ) {
+            // Not scannable, e.g., encrypted
+        } elseif ( $result['status'] === 'clean' ) {
+            // Clean
+        } else {
+            // Unexpected status returned: do not treat the file as clean
+        }
+    }
+
+The function returns an array with `status` (`clean`, `infected`, or `no` if the file is not scannable, e.g., encrypted) and `finding` (name of the finding or `null`). If the file was not scanned, it returns a `WP_Error` with one of these codes:
+
+* `attachmentav_file_not_readable`: the file does not exist or is not readable
+* `attachmentav_file_too_big`: the file exceeds 25 MB
+* `attachmentav_request_failed`: the API could not be reached
+* `attachmentav_unauthorized`: the license key is missing or invalid
+* `attachmentav_quota_exceeded`: the maximum number of scans is reached
+* `attachmentav_api_error`: unexpected response from the API
+
+The function only reports the result. It does not delete or block the file, and it does not apply the plugin's setting for unscannable files. Each call counts as a scan and can take up to 60 seconds. Files uploaded via `wp_handle_upload()` or added to the media library are already scanned automatically.
+
 == Screenshots ==
 
 1. Block uploads of infected files via form plugins.
