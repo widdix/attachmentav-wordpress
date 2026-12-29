@@ -1,5 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Traces contain the plugin files served to the browser. In CI, they end up in an
+// artifact that everyone can download, so do not record them for paid plugins.
+const paidPlugins = ['wpforms', 'gravityforms', 'formidable'];
+const recordTrace = !process.env.CI || !paidPlugins.includes(process.env.ACCEPTANCE_TEST_TARGET ?? '');
+
 export default defineConfig({
   testDir: './tests',
   outputDir: `./test-results/${process.env.ACCEPTANCE_TEST_TARGET}/playwright`,
@@ -13,7 +18,7 @@ export default defineConfig({
     baseURL: process.env.ACCEPTANCE_TEST_URL,
     // The site URL of a WordPress network has no port, see run.sh.
     launchOptions: { args: [`--host-resolver-rules=MAP localhost:80 127.0.0.1:${process.env.ACCEPTANCE_TEST_PORT}`] },
-    trace: 'retain-on-failure',
+    trace: recordTrace ? 'retain-on-failure' : 'off',
     screenshot: 'only-on-failure',
   },
 });
