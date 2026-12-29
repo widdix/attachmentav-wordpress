@@ -20,5 +20,6 @@ export default defineConfig({
     launchOptions: { args: [`--host-resolver-rules=MAP localhost:80 127.0.0.1:${process.env.ACCEPTANCE_TEST_PORT}`] },
     trace: recordTrace ? 'retain-on-failure' : 'off',
     screenshot: 'only-on-failure',
+    video: 'retain-on-failure', // shows only what is on the screen, so it is fine for paid plugins
   },
 });
