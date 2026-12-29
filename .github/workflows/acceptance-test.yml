@@ -22,6 +22,10 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ['hyperenv', 'medium-eu-west-1']
     timeout-minutes: 45
+    # Test a target in one workflow run at a time, the attachmentAV API throttles requests.
+    concurrency:
+      group: acceptance-test-${{ matrix.target }}
+      queue: max # by default, a waiting job is canceled if another one queues up, which would stop a release
     strategy:
       fail-fast: false
       max-parallel: 4 # the attachmentAV API throttles requests
