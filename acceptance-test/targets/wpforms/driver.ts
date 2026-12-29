@@ -15,7 +15,8 @@ export const variants: Variant[] = ['classic', 'modern'].map((name) => ({
     // attachmentAV scans the file when the form is submitted.
     return waitForResult(
       page.locator('.wpforms-confirmation-container-full'),
-      page.locator('.wpforms-field .wpforms-error, .wpforms-error-container'),
+      // The input itself gets the class wpforms-error as well, but the message is in the <em>.
+      page.locator('.wpforms-field em.wpforms-error, .wpforms-error-container'),
     );
   },
 }));
