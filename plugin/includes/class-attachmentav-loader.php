@@ -542,18 +542,38 @@ class Attachmentav_Loader {
 				$input_name = 'input_' . $field->id;
 				if ($field->multipleFiles) {
 					if (isset(GFFormsModel::$uploaded_files[$form['id']][$input_name])) {
-						$upload_path = GFFormsModel::get_upload_path($form['id']) . '/tmp/';
+						$tmp_path = GFFormsModel::get_upload_path($form['id']) . '/tmp/';
+						if (method_exists('GFFormsModel', 'get_tmp_upload_location')) { // Gravity Forms >= 2.9.2, the folder can be customized with a filter
+							$tmp_path = trailingslashit(GFFormsModel::get_tmp_upload_location($form['id'])['path']);
+						}
+						$allowed_files = array();
+						$errors = array();
 						foreach (GFFormsModel::$uploaded_files[$form['id']][$input_name] as $file_info) {
-							$tmp_file = $upload_path . $file_info['temp_filename'];
-							if (!file_exists($tmp_file)) {
+							$tmp_file = empty($file_info['temp_filename']) ? '' : $tmp_path . wp_basename($file_info['temp_filename']);
+							if (!is_file($tmp_file)) {
+								$allowed_files[] = $file_info;
 								continue;
 							}
 							$error = gform_scan_file($tmp_file, $file_info['uploaded_filename']);
-							if ($error !== null) {
-								$validation_result['is_valid'] = false;
-								$field->failed_validation = true;
-								$field->validation_message = $error;
-								break;
+							if ($error === null) {
+								$allowed_files[] = $file_info;
+							} else {
+								// Gravity Forms has already stored the file in a folder that is accessible via HTTP.
+								wp_delete_file($tmp_file);
+								$errors[] = esc_html($error);
+							}
+						}
+						if (!empty($errors)) {
+							$validation_result['is_valid'] = false;
+							$field->failed_validation = true;
+							$field->validation_message = implode('<br>', array_unique($errors));
+							// Remove the deleted files from the form, so that it can be submitted again.
+							if (method_exists($field, 'set_submission_files')) { // Gravity Forms >= 2.9.18
+								$files = $field->get_submission_files();
+								$files['existing'] = $allowed_files;
+								$field->set_submission_files($files);
+							} else {
+								GFFormsModel::$uploaded_files[$form['id']][$input_name] = $allowed_files;
 							}
 						}
 					}
