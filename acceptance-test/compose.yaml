@@ -1,0 +1,77 @@
+# WordPress environment for one acceptance test target. Started by run.sh, which
+# sets the project name (attachmentav-acceptance-test-<target>) and the variables used here.
+# The plugin is not mounted: the tests install it from a zip like a user would.
+
+x-wordpress-environment: &wordpress-environment
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: wordpress
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DEBUG: '1'
+  # License keys of the form plugins. Empty unless the target needs them.
+  ACCEPTANCE_TEST_GRAVITYFORMS_LICENSE_KEY: ${ACCEPTANCE_TEST_GRAVITYFORMS_LICENSE_KEY:-}
+  ACCEPTANCE_TEST_FORMIDABLE_LICENSE_KEY: ${ACCEPTANCE_TEST_FORMIDABLE_LICENSE_KEY:-}
+  ACCEPTANCE_TEST_WPFORMS_LICENSE_KEY: ${ACCEPTANCE_TEST_WPFORMS_LICENSE_KEY:-}
+  # Evaluated by wp-config.php on every request. PHP errors go to the container
+  # log only: printed errors would break the JSON responses of ajax uploads.
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_DEBUG_DISPLAY', false);
+    define('AUTOMATIC_UPDATER_DISABLED', true);
+    define('DISABLE_WP_CRON', true);
+    foreach (array(
+      'GF_LICENSE_KEY'      => 'ACCEPTANCE_TEST_GRAVITYFORMS_LICENSE_KEY',
+      'FRM_PRO_LICENSE'     => 'ACCEPTANCE_TEST_FORMIDABLE_LICENSE_KEY',
+      'WPFORMS_LICENSE_KEY' => 'ACCEPTANCE_TEST_WPFORMS_LICENSE_KEY',
+    ) as $$constant => $$variable) {
+      if (getenv($$variable)) {
+        define($$constant, getenv($$variable));
+      }
+    }
+
+services:
+  db:
+    image: mariadb:10.8.2-focal
+    command: '--default-authentication-plugin=mysql_native_password'
+    environment:
+      MYSQL_ROOT_PASSWORD: somewordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+
+  wordpress:
+    image: wordpress:7.1.5
+    depends_on:
+      - db
+    ports:
+      - '127.0.0.1:${ACCEPTANCE_TEST_PORT:-8089}:80'
+    environment:
+      <<: *wordpress-environment
+    volumes:
+      - wp_data:/var/www/html
+      - ../uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ../error-logging.ini:/usr/local/etc/php/conf.d/error-logging.ini:ro
+
+  wpcli:
+    image: wordpress:cli
+    # Same uid as www-data in the debian-based wordpress image, see
+    # compose.multisite.yaml.
+    user: '33:33'
+    depends_on:
+      - wordpress
+    environment:
+      <<: *wordpress-environment
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      ACCEPTANCE_TEST_TARGET: ${ACCEPTANCE_TEST_TARGET:?}
+      ACCEPTANCE_TEST_URL: ${ACCEPTANCE_TEST_URL:?}
+    volumes:
+      - wp_data:/var/www/html
+      - ./setup:/acceptance-test/setup:ro
+      - ./mu-plugins:/acceptance-test/mu-plugins:ro
+      - ./targets:/acceptance-test/targets:ro
+      - ./.tmp/${ACCEPTANCE_TEST_TARGET:?}:/acceptance-test/tmp:ro
+    # Keep running, commands are executed with "docker compose exec".
+    entrypoint: ['tail', '-f', '/dev/null']
+    init: true
+
+volumes:
+  wp_data:

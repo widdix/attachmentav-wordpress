@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'attachmentav-wordpress: private bucket for the WPForms Pro zip used by the acceptance tests'
+# WPForms Pro cannot be downloaded with only a license key. After deploying this
+# template, upload the zip as wpforms.zip. Repeat that to test a newer version.
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+        - ServerSideEncryptionByDefault:
+            SSEAlgorithm: AES256
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            # The provider must exist already, there can be only one per account.
+            Federated: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+          Action: sts:AssumeRoleWithWebIdentity
+          Condition:
+            StringEquals:
+              'token.actions.githubusercontent.com:aud': sts.amazonaws.com
+            StringLike:
+              'token.actions.githubusercontent.com:sub': 'repo:widdix/attachmentav-wordpress:*'
+      Policies:
+      - PolicyName: read-wpforms
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: !Sub '${Bucket.Arn}/wpforms.zip'
+Outputs:
+  BucketName:
+    Description: 'Value for the GitHub variable ACCEPTANCE_TEST_WPFORMS_BUCKET'
+    Value: !Ref Bucket
+  RoleArn:
+    Description: 'Value for the GitHub variable ACCEPTANCE_TEST_AWS_ROLE_ARN'
+    Value: !GetAtt Role.Arn

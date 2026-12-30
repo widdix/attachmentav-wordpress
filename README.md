@@ -99,6 +99,37 @@ To reset the multisite database and files:
 docker compose -f compose.multisite.yaml down --volumes
 ```
 
+### Acceptance tests
+
+The acceptance tests in `acceptance-test/` upload files with a real browser and scan them with the real attachmentAV API. For the media library and every supported plugin, they check that malware is accepted before attachmentAV is installed and blocked afterwards, including files of exactly 25 MB (25,000,000 bytes) and one byte more. Each target runs in its own WordPress, created with docker compose.
+
+You need Docker, Node.js 22 or later, and an attachmentAV API key.
+
+```
+cd acceptance-test
+cp .env.example .env          # add the keys, see below
+npm ci
+npx playwright install chromium
+./run.sh contact-form-7       # one target
+./run.sh all                  # all targets
+KEEP=1 ./run.sh iptanus       # keep WordPress running afterwards
+```
+
+The folders in `acceptance-test/targets/` are the available targets. If a test fails, `acceptance-test/test-results/` contains a screenshot, a Playwright trace, and the WordPress log.
+
+GitHub runs the tests for pull requests (except from forks), on `main`, and before each release. It needs:
+
+| Secret or variable | Used for |
+|---|---|
+| Secret `ACCEPTANCE_TEST_ATTACHMENTAV_API_KEY` | Scanning files, about 50 scans per run of all targets |
+| Secret `ACCEPTANCE_TEST_GRAVITYFORMS_LICENSE_KEY` | Downloading Gravity Forms |
+| Secret `ACCEPTANCE_TEST_FORMIDABLE_LICENSE_KEY` | Downloading Formidable Forms Pro |
+| Secret `ACCEPTANCE_TEST_WPFORMS_LICENSE_KEY` | Licensing WPForms Pro |
+| Variable `ACCEPTANCE_TEST_WPFORMS_BUCKET` | S3 bucket that contains `wpforms.zip` |
+| Variable `ACCEPTANCE_TEST_AWS_ROLE_ARN` | IAM role that can read this file |
+
+WPForms Pro cannot be downloaded with a license key. Deploy `acceptance-test/aws/wpforms-bucket.yaml` in `eu-west-1`, set the two variables to its outputs, and upload the zip. Repeat the upload to test a newer WPForms version. Locally, set `WPFORMS_ZIP` in `.env` instead.
+
 ### Release
 
 * Modify `plugin/README.md`
@@ -115,4 +146,4 @@ git tag -a v1.0.5 -m "v1.0.5"
 git push origin main --tags
 ```
 
-The workflow `release` will synchronize the repository with the WordPress SVN to publish the release.
+The workflow `release` will run the acceptance tests first, then synchronize the repository with the WordPress SVN to publish the release.
