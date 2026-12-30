@@ -46,8 +46,7 @@ export function installAttachmentAV({ blockUnscannable }: { blockUnscannable: bo
 export function countReceived(file: Fixture): number {
   const script = `
     cd /var/www/html/wp-content
-    # Gravity Forms keeps files of rejected submissions in tmp for a while.
-    [ ! -d uploads ] || find uploads -type f -size "$1c" -not -path '*/gravity_forms/*/tmp/*' -exec sha256sum {} +
+    [ ! -d uploads ] || find uploads -type f -size "$1c" -exec sha256sum {} +
     [ ! -f acceptance-test-received.txt ] || cat acceptance-test-received.txt
   `;
   const output = exec('wordpress', ['bash', '-c', script, 'bash', String(file.buffer.length)]);
