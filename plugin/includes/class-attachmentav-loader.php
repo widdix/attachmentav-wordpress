@@ -136,6 +136,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
@@ -203,6 +204,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
@@ -245,6 +247,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
@@ -267,6 +270,7 @@ class Attachmentav_Loader {
 				if (get_option('attachmentav_block_unscannable') == 'true') {
 					return array('status' => 'error:too_big');
 				}
+				return array('status' => 'no'); // not scannable, but allowed by the settings
 			}
 		}
 		function wpforms_status2error($file, $filename, $ret) {
@@ -354,6 +358,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
@@ -408,6 +413,7 @@ class Attachmentav_Loader {
 						'headers' => array(
 							'x-api-key' => get_option('attachmentav_api_key'),
 							'x-wordpress-site-url' => get_site_url(),
+							'x-app' => 'attachmentav-wordpress',
 							'Content-Type' => 'application/octet-stream',
 						),
 					));
@@ -453,6 +459,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
@@ -498,6 +505,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
@@ -604,6 +612,7 @@ class Attachmentav_Loader {
 					'headers' => array(
 						'x-api-key' => get_option('attachmentav_api_key'),
 						'x-wordpress-site-url' => get_site_url(),
+						'x-app' => 'attachmentav-wordpress',
 						'Content-Type' => 'application/octet-stream',
 					),
 				));
